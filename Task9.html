@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glass Counter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        /* ---------- Root Variables ---------- */
+        :root {
+            --black-bean: #280B08;
+            --champagne: #F9E7C9;
+            --scarlet-red: #C92925;
+            --positive-green: #2e7d32;
+
+            --glass-bg: rgba(249, 231, 201, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-dark: #1c1c1c;
+        }
+
+        /* ---------- Global Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* ---------- Layout ---------- */
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top,
+                    #3a1410,
+                    var(--black-bean));
+            display: grid;
+            place-items: center;
+        }
+
+        .app {
+            padding: 1.5rem;
+        }
+
+        /* ---------- Glass Card ---------- */
+        .counter-glass {
+            width: 320px;
+            padding: 2rem;
+            border-radius: 20px;
+
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+            text-align: center;
+        }
+
+        /* ---------- Title ---------- */
+        .title {
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            color: var(--champagne);
+            margin-bottom: 1.2rem;
+        }
+
+        /* ---------- Counter Value ---------- */
+        .count-value {
+            font-size: 4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        /* JS should toggle these */
+        .count-value.positive {
+            color: var(--positive-green);
+        }
+
+        .count-value.negative {
+            color: var(--scarlet-red);
+        }
+
+        /* ---------- Controls ---------- */
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            flex: 1;
+            padding: 0.6rem 0;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+
+            background: rgba(255, 255, 255, 0.35);
+            color: var(--black-bean);
+            font-size: 1.1rem;
+            font-weight: 500;
+
+            backdrop-filter: blur(6px);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* ---------- Button Semantics ---------- */
+        .increment {
+            border: 1px solid rgba(46, 125, 50, 0.4);
+        }
+
+        .decrement {
+            border: 1px solid rgba(201, 41, 37, 0.4);
+        }
+
+        .reset {
+            border: 1px solid rgba(40, 11, 8, 0.35);
+        }
+
+        .positive{
+            color: rgb(179, 255, 124);
+        }
+
+        .negative{
+            color: rgb(255, 141, 141);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <section class="counter-glass">
+            <h1 class="title">Counter</h1>
+
+            <!-- JS will update text & add classes: positive / negative -->
+            <div id="count" class="count-value positive negative">0</div>
+
+            <div class="controls">
+                <button class="btn decrement" id="DecreseBtn"><i class="fa-solid fa-minus"></i></button>
+                <button class="btn reset" id="ResetBtn">Reset</button>
+                <button class="btn increment" id="IncreseBtn"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </section>
+    </main>
+    <script src="Task9.js"></script>
+</body>
+
+</html>

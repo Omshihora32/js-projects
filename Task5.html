@@ -1,0 +1,105 @@
+<!-- Task 5: Grade Calculator
+Create a grade calculator based on marks.
+
+Requirements:
+
+Input: marks (0-100)
+Output grades: A (90-100), B (80-89), C (70-79), D (60-69), F (below 60)
+Validate input (only accept 0-100)
+Calculate percentage if given marks and total marks -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Checker</title>
+
+    <style>
+        /* Global reset */
+        @font-face {
+            font-family: l;
+            src: url(./Gilroy-Regular.ttf);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(
+                135deg,
+                #000000,
+                #1a1a1a
+            );
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Glass Card */
+        #main {
+            width: 320px;
+            padding: 30px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Input */
+        #obtain_Marks {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            font-weight: 600;
+        }
+
+        #obtain_Marks::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #obtain_Marks:focus {
+            border-color: #ffffff;
+        }
+
+        /* Output boxes */
+        #Total_Marks,
+        #massage {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 14px;
+            text-align: center;
+        }
+        #massage{
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <input type="text" id="obtain_Marks" placeholder="Enter your marks">
+        <div id="Total_Marks">Total Marks : 600</div>
+        <div id="massage"></div>
+    </div>
+
+    <script src="Task5.js"></script>
+</body>
+</html>
