@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Color Changer</title>
+    <style>
+        /* Global reset - keep only once */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Button */
+        .main-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background-color: #000;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            /* fixed */
+        }
+
+        /* Grid */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-items: center;
+        }
+
+        /* Glass container */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 350px;
+            /* responsive */
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        /* Body */
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f2f5;
+            transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 24px;
+        }
+
+        /* Color Display Box */
+        .color-display {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        #color-code {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #000;
+            letter-spacing: 1px;
+        }
+
+        .color-dot {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .main-btn:hover {
+            background-color: #333;
+        }
+
+        .main-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body id="body">
+
+    <div class="glass-container">
+        <header>
+            <h1>Theme Picker</h1>
+            <p>Select a preset or generate a random vibe.</p>
+        </header>
+
+        <div class="color-display">
+            <span id="color-code">#FFFFFF</span>
+        </div>
+
+        <div class="button-grid">
+            <button class="color-dot" data-color="#FF6B6B" style="background-color: #FF6B6B;"></button>
+            <button class="color-dot" data-color="#4ECDC4" style="background-color: #4ECDC4;"></button>
+            <button class="color-dot" data-color="#FFE66D" style="background-color: #FFE66D;"></button>
+            <button class="color-dot" data-color="#1A535C" style="background-color: #1A535C;"></button>
+            <button class="color-dot" data-color="#F7FFF7" style="background-color: #F7FFF7;"></button>
+            <button class="color-dot" data-color="#000000" style="background-color: #000000;"></button>
+        </div>
+
+        <button id="random-btn" class="main-btn">Random Color</button>
+    </div>
+<script src="Task11.js"></script>
+</body>
+
+</html>

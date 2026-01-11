@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Form Validator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 900px;
+            height: 480px;
+            background: #f5f5f5;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+        }
+
+        /* Left Section */
+        .left {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #B9C8D7;
+            color: #f5f5f5;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .brand {
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .left h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .left p {
+            font-size: 14px;
+            color: #f5f5f5;
+            max-width: 260px;
+        }
+
+        /* Right Section */
+        .right {
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            background-color: #C8C8D2;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            color: #EBF5FF;
+        }
+
+        .form {
+            width: 100%;
+        }
+
+        /* Fields */
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .field input:focus {
+            border-color: #000;
+        }
+
+        /* Error Text */
+        .error {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            color: #d00000;
+            visibility: hidden;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #000;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+
+        /* Enabled state (JS will toggle) */
+        button.active {
+            opacity: 1;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Left Section -->
+        <div class="left">
+            <div class="brand">BrandName</div>
+            <h1>Welcome back</h1>
+            <p>Please enter your details to continue</p>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right">
+            <form class="form">
+
+                <div class="field">
+                    <label>Name</label>
+                    <input type="text" id="Name" placeholder="Your name" />
+                    <small class="error" id="nameError">Minimum 3 characters required</small>
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" id="Email" placeholder="Your email" />
+                    <small class="error" id="emailError">Enter a valid email</small>
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="passcode" placeholder="Password" />
+                    <small class="error" id="passwordError">Minimum 8 characters required</small>
+                </div>
+
+                <button type="submit" id="submit">Submit</button>
+
+            </form>
+        </div>
+    </div>
+    <script src="Task12.js"></script>
+</body>
+
+</html>

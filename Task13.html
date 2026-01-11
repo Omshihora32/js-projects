@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glass Calculator</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+            --accent-pink: rgba(236, 72, 153, 0.2);
+            --accent-purple: rgba(139, 92, 246, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --num-btn: #ff8a8a; /* Coral / Soft Red */
+            --op-btn: #7d8da1;  /* Muted Blue-Gray */
+            --display-bg: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Abstract Background Elements --- */
+        .bg-tiles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 20px;
+            padding: 40px;
+            filter: blur(40px);
+        }
+
+        .tile {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            border-radius: 40px;
+            opacity: 0.6;
+        }
+
+        .tile:nth-child(odd) { transform: translateY(50px); }
+        .tile:nth-child(3n) { background: white; opacity: 0.4; }
+
+        /* --- Calculator Container --- */
+        .calculator {
+            width: 340px;
+            padding: 25px;
+            border-radius: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(150%);
+            -webkit-backdrop-filter: blur(25px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        /* --- Display --- */
+        .display {
+            width: 100%;
+            height: 80px;
+            background: var(--display-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 0 20px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .previous-operand {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            min-height: 1.2rem;
+        }
+
+        .current-operand {
+            font-size: 2.2rem;
+            font-weight: 300;
+            overflow: hidden;
+        }
+
+        /* --- Buttons Grid --- */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 
+                        0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        button:active {
+            transform: scale(0.92);
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Number Button Style */
+        .number {
+            background: rgba(255, 138, 138, 0.2);
+            color: #d64545;
+            border: 1px solid rgba(255, 138, 138, 0.3);
+        }
+
+        .number:hover { background: rgba(255, 138, 138, 0.3); }
+
+        /* Operator Button Style */
+        .operator {
+            background: rgba(125, 141, 161, 0.15);
+            color: #4a5568;
+            border: 1px solid rgba(125, 141, 161, 0.2);
+        }
+
+        .operator:hover { background: rgba(125, 141, 161, 0.25); }
+
+        /* Equal Button */
+        .equals {
+            background: linear-gradient(135deg, #a78bfa, #ec4899);
+            color: white;
+            grid-column: span 1;
+        }
+
+        .clear {
+            grid-column: span 2;
+            width: 100%;
+            border-radius: 30px;
+            color: #718096;
+        }
+
+        /* Glass Glow Effect */
+        button::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 30%;
+            height: 20%;
+            background: rgba(255,255,255,0.4);
+            filter: blur(2px);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-tiles">
+        <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+        <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+        <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    </div>
+
+    <div class="calculator">
+        <div class="display">
+            <div data-previous-operand class="previous-operand"></div>
+            <div data-current-operand class="current-operand">0</div>
+        </div>
+        <div class="buttons">
+            <button data-all-clear class="clear operator">CLEAR</button>
+            <button data-delete class="operator">DEL</button>
+            <button data-operation class="operator">÷</button>
+            
+            <button data-number class="number">7</button>
+            <button data-number class="number">8</button>
+            <button data-number class="number">9</button>
+            <button data-operation class="operator">×</button>
+            
+            <button data-number class="number">4</button>
+            <button data-number class="number">5</button>
+            <button data-number class="number">6</button>
+            <button data-operation class="operator">-</button>
+            
+            <button data-number class="number">1</button>
+            <button data-number class="number">2</button>
+            <button data-number class="number">3</button>
+            <button data-operation class="operator">+</button>
+            
+            <button data-number class="number">.</button>
+            <button data-number class="number">0</button>
+            <button data-equals class="equals" style="grid-column: span 2; width: 100%; border-radius: 30px;">=</button>
+        </div>
+    </div>
+
+    <script src="Task13.js"></script>
+</body>
+</html>
